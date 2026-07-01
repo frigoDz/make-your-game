@@ -1,0 +1,19 @@
+#game-name{
+  position: relative;
+  left: 325px;
+}
+#game-container{
+  position: relative;
+  width: 800px;
+  height: 600px;
+  text-align: center;
+  border: 3px solid;
+}
+#paddle {
+  position: absolute;
+  bottom: 5%;
+  width: 150px;
+  height: 20px;
+  border: 2px solid;
+  left: 325px;
+}
