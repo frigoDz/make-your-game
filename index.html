@@ -1,12 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>BreakBreacker</title>
+  <title>Break breaker</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container game-layer">
+  <!-- welcoming layer -->
+  <div class="container welcome-layer">
+    <div class="header">
+      <span>Welcome to Break Breaker</span>
+    </div>
+    <div class="welcome">
+      <button class="start">Start Playing</button>
+    </div>
+    <div class="footer">
+      <p>game made by <a href="#">@hzmarrou</a> &amp; <a href="#">@zelbaz</a></p>
+    </div>
+  </div>
+
+  <!-- pause layer -->
+  <div class="container pause-layer hidden">
+    <div class="header">
+      <span>Pause</span>
+    </div>
+    <div class="pause">
+      <button class="continue">Continue</button>
+      <button class="replay">Replay</button>
+    </div>
+    <div class="footer">
+      <p>game made by <a href="#">@hzmarrou</a> &amp; <a href="#">@zelbaz</a></p>
+    </div>
+  </div>
+
+  <!-- game layer -->
+  <div class="container game-layer hidden">
     <div class="header">
       <span class="title">B.B</span>
       <div class="score"><i class="fa-solid fa-ranking-star"></i> <span>0</span></div>
@@ -22,6 +52,6 @@
       <p>game made by <a href="#">@hzmarrou</a> &amp; <a href="#">@zelbaz</a></p>
     </div>
   </div>
-  <script src=js/main.js></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
