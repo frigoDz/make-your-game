@@ -1,3 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Background */
+  --bg: #0f1115;
+  --panel: #171b22;
+  --border: #2a3140;
+
+  /* Text */
+  --text: #f5f7fa;
+  --text-muted: #8b95a7;
+
+  /* Main color */
+  --accent: #4f8cff;
+  --accent-hover: #6ea3ff;
+
+  /* Game */
+  --ball: #ffffff;
+  --paddle: #4f8cff;
+
+  /* Bricks */
+  --brick-1: #ff5c7c;
+  --brick-2: #ffb84d;
+  --brick-3: #ffe066;
+  --brick-4: #45d483;
+  --brick-5: #43c7ff;
+
+  /* Effects */
+  --shadow: rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+}
+
+body {
+  background-color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    height: 95vh;
+    max-height: 600px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.container .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  color: var(--text);
+}
+.container .header .lives i {
+  color: var(--brick-1);
+}
+.container .header .score i {
+  color: var(--brick-2);
+}
+.container .header .pause {
+  background-color: var(--panel);
+  color: var(--text);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+
+
+.container .game {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  height: calc(100% - 86px);
+  position: relative;
+}
+.container .game .bricks-container {
+  width: 100%;
+  height: 60%;
+  background-color: var(--panel);
+}
+.container .game .paddle {
+  width: 120px;
+  height: 10px;
+  background-color: var(--paddle);
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.container .game .paddle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  background-color: #3b6fce;
+}
+.container .game .paddle::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  background-color: #3b6fce;
+}
+.container .game .ball {
+  width: 15px;
+  height: 15px;
+  background-color: var(--ball);
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+
+
+.container .footer {
+  padding: 10px;
+  color: var(--text);
+  text-align: center;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  /* text-decoration: underline; */
+  color: var(--accent-hover);
+}
+
 #game-name{
   text-align: center;
   margin: 20px 0;
@@ -32,3 +177,6 @@
   left: 50%;
   transform: translateX(-50%);
 }
+/* .game-layer {
+  display: none;
+} */

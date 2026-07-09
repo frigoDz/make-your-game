@@ -2,13 +2,25 @@
 <html>
 <head>
   <title>BreakBreacker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1 id="game-name">Brick Breaker</h1>
-  <div id="game-container">
-    <div id="paddle"></div> 
-    <div id="ball"></div>
+  <div class="container game-layer">
+    <div class="header">
+      <span class="title">B.B</span>
+      <div class="score"><i class="fa-solid fa-ranking-star"></i> <span>0</span></div>
+      <div class="lives"><i class="fa-solid fa-heart"></i> <span>0</span></div>
+      <button class="pause"><i class="fa-solid fa-pause"></i></button>
+    </div>
+    <div class="game">
+      <div class="bricks-container"></div>
+      <div class="paddle"></div>
+      <div class="ball"></div>
+    </div>
+    <div class="footer">
+      <p>game made by <a href="#">@hzmarrou</a> &amp; <a href="#">@zelbaz</a></p>
+    </div>
   </div>
   <script src=js/main.js></script>
 </body>
