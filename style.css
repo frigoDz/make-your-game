@@ -20,3 +20,15 @@
   left: 50%;
   transform: translateX(-50%);
 }
+#ball {
+  position: absolute;
+  background-color: red;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  border: 2px solid;
+  border-color: darkred;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
