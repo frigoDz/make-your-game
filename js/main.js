@@ -4,8 +4,6 @@ const ball = document.getElementById("ball")
 const style = window.getComputedStyle(ball)
 let ballX = Number(style.left.slice(0,-2))
 let ballY = Number(style.bottom.slice(0,-2))
-console.log(ballX);
-console.log(ballY);
 let directionX = 1
 let directionY = 1
 const speed = 600
@@ -54,12 +52,20 @@ function move(timestamp) {
   if (x > maxRight) {
       x = maxRight
   }
-  if (ballX > 782) {
+  if (ballX >= container.offsetWidth - ball.offsetWidth) {
     directionX = -1
-  } else if(ballY > 582) {
-    directionY = -1
-  } else if(ballX < 0) {
+  }
+  if(ballX <= 0) {
     directionX = 1
+  }
+  if(ballY >= container.offsetHeight - ball.offsetHeight) {
+    directionY = -1
+  }
+  if (ballY <= paddle.offsetHeight) {
+    if (ballX + ball.offsetWidth >= x && ballX <= x + paddleWidth) {
+      directionY = 1 
+      ballY = paddle.offsetHeight 
+    }
   }
   ballX += (speed * dt) * directionX
   ballY += (speed * dt) * directionY
