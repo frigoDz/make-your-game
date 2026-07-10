@@ -6,8 +6,8 @@ let ballX = Number(style.left.slice(0,-2))
 let ballY = Number(style.bottom.slice(0,-2))
 console.log(ballX);
 console.log(ballY);
-let velocityX = 1
-let velocityY = 1
+let directionX = 1
+let directionY = 1
 const speed = 600
 let previousTimestamp = 0
 const containerWidth = container.clientWidth
@@ -54,15 +54,22 @@ function move(timestamp) {
   if (x > maxRight) {
       x = maxRight
   }
-  ballX += (speed * dt) * velocityX
-  ballY += (speed * dt) * velocityY
-  if(ballX < 790) {
-    ball.style.left= `${ballX}px`
-    ball.style.bottom= `${ballY}px`
+  if (ballX > 782) {
+    directionX = -1
+  } else if(ballY > 582) {
+    directionY = -1
+  } else if(ballX < 0) {
+    directionX = 1
   }
+  ballX += (speed * dt) * directionX
+  ballY += (speed * dt) * directionY
+  ball.style.left= `${ballX}px`
+  ball.style.bottom= `${ballY}px`
   paddle.style.left = `${x}px`
   previousTimestamp = timestamp
-  requestAnimationFrame(move)
+  if(ballY > 0) {
+    requestAnimationFrame(move)
+  }
 }
 window.requestAnimationFrame(move)
-
+ 
