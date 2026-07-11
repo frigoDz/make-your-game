@@ -1,40 +1,31 @@
-let welcomeLayer = document.querySelector(".welcome-layer")
-let pauseLayer = document.querySelector(".pause-layer")
-let gameLayer = document.querySelector(".game-layer")
+// 1. Group your layers into an object for easy access
+const layers = {
+  welcome: document.querySelector(".welcome-layer"),
+  pause: document.querySelector(".pause-layer"),
+  game: document.querySelector(".game-layer"),
+  gameover: document.querySelector(".gameover-layer")
+};
 
+// 2. The Golden Function: Hides all layers, shows the active one
+function changeState(activeLayerName) {
+  Object.keys(layers).forEach(key => {
+    if (key === activeLayerName) {
+      layers[key].classList.remove("hidden");
+    } else {
+      layers[key].classList.add("hidden");
+    }
+  });
+}
 
-// let layers = [welcomeLayer, pauseLayer, gameLayer]
-let startGameButton = document.querySelector(".start")
-startGameButton.addEventListener("click", ()=>{
-  welcomeLayer.classList.add("hidden")
-  pauseLayer.classList.add("hidden")
-  gameLayer.classList.remove("hidden")
-})
+// 3. Clean, one-liner event listeners
+document.querySelector(".start").addEventListener("click", () => changeState("game"));
+document.querySelector("button.pause").addEventListener("click", () => changeState("pause"));
+document.querySelector("button.continue").addEventListener("click", () => changeState("game"));
 
-let pauseGameButton = document.querySelector("button.pause")
-pauseGameButton.addEventListener("click", ()=>{
-  welcomeLayer.classList.add("hidden")
-  pauseLayer.classList.remove("hidden")
-  gameLayer.classList.add("hidden")
-})
-
-
-let continueGameButton = document.querySelector("button.continue")
-continueGameButton.addEventListener("click", ()=>{
-  welcomeLayer.classList.add("hidden")
-  pauseLayer.classList.add("hidden")
-  gameLayer.classList.remove("hidden")
-})
-
-
-
-let replayGameButton = document.querySelector("button.replay")
-replayGameButton.addEventListener("click", ()=>{
-  welcomeLayer.classList.remove("hidden")
-  pauseLayer.classList.add("hidden")
-  gameLayer.classList.add("hidden")
-})
-
+// For multiple replay buttons
+document.querySelectorAll("button.replay").forEach(btn => {
+  btn.addEventListener("click", () => changeState("welcome"));
+});
 
 
 
