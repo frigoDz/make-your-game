@@ -32,3 +32,15 @@
   left: 50%;
   transform: translateX(-50%);
 }
+#bricks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.brick {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid;
+  background: blue;
+}
