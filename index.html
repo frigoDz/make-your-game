@@ -1,16 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BreakBreacker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1 id="game-name">Brick Breaker</h1>
-  <div id="game-container">
-    <div id="bricks"></div>
-    <div id="paddle"></div> 
-    <div id="ball"></div>
+  <!-- welcoming layer -->
+  <div class="same-1 welcome-container">
+    <div class="popup">
+      <h1>Welcome to Break breaker</h1>
+      <div class="actions">
+        <button class="start">Start Playing</button>
+      </div>
+      <footer>Authors <a href="#">@hzmarrou</a> &amp; <a href="#">@zelbaz</a></footer>
+    </div>
+  </div>
+
+  <!-- game layer -->
+  <div class="game-layer hide">
+    <header class="game-header">
+      <span class="title">Breaker</span>
+      <div class="score-el"><i class="icon fas fa-ranking-star"></i> <span class="score">0</span></div>
+      <div class="lives-el"><i class="icon fas fa-heart"></i> <span class="lives">3</span></div>
+      <button class="pause"><i class="icon fas fa-pause"></i></button>
+    </header>
+    <div id="game-container">
+      <div id="bricks"></div>
+      <div id="paddle"></div>
+      <div id="ball"></div>
+    </div>
+  </div>
+
+  <!-- pause layer -->
+  <div class="same-1 pause-container hide">
+    <div class="popup">
+      <h1>Pause</h1>
+      <div class="actions">
+        <button class="continue">Continue</button>
+        <button class="restart">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- game over layer -->
+  <div class="same-1 game-over-container hide">
+    <div class="popup">
+      <h1>You Lost</h1>
+      <button class="restart">Restart</button>
+    </div>
+  </div>
+
+  <!-- win layer -->
+  <div class="same-1 win-container hide">
+    <div class="popup">
+      <h1>You win</h1>
+      <button class="restart">Play Again</button>
+    </div>
   </div>
   <script src=js/main.js></script>
 </body>
+
 </html>
+
+<!-- 
+welcome
+game
+pause
+gameover
+win
+-->
