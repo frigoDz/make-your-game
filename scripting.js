@@ -146,7 +146,7 @@ function move(timestamp) {
   if (!launched) {
     ballX = x + paddleWidth / 2 - ballWidth / 2
   } else {
-    const prevBallX = ballX    <h1>Block Breaker</h1>   
+    const prevBallX = ballX
     const prevBallY = ballY 
 
     if (ballX >= containerWidth - ballWidth) directionX = -1
