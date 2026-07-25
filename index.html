@@ -1,16 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>BreakBreacker</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>BREAKER//60</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1 id="game-name">Brick Breaker</h1>
-  <div id="game-container">
+  <h1>Block Breaker</h1>   
+  <div id="stage">
+    <div id="hud">  
+      <span>SCORE <b id="score">0</b></span>
+      <span>TIME <b id="time">0</b></span>
+      <span>LIVES <b id="lives">3</b></span>
+      <span id="fps">60</span>
+    </div>
+
     <div id="bricks"></div>
-    <div id="paddle"></div> 
+    <div id="paddle"></div>
     <div id="ball"></div>
+
+    <div id="overlay" class="hidden">
+      <div id="panel">
+        <h1 id="ovTitle">PAUSED</h1>
+        <button id="btnContinue">CONTINUE</button>
+        <button id="btnRestart">RESTART</button>
+        <p id="hint">ARROWS MOVE · SPACE LAUNCH · P PAUSE</p>
+      </div>
+    </div>
   </div>
-  <script src=js/main.js></script>
+<script src="scripting.js"></script>
 </body>
 </html>

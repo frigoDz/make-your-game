@@ -1,46 +1,109 @@
-#game-name{
-  text-align: center;
-  margin: 20px 0;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-#game-container{
+
+body {
+  background: #fff;
+  color: #000;
+  font: 14px monospace;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#stage {
   position: relative;
-  width: 800px;
-  height: 600px;
-  border: 3px solid;
-  margin: 0 auto;
-}
-#paddle {
-  background-color: black;
-  border-radius: 10px;
-  position: absolute;
-  bottom: 5%;
-  height: 15px;
+  width: 640px;
+  height: 520px;
   border: 2px solid;
-  width: 150px;
-  left: 50%;
-  transform: translateX(-50%);
+  overflow: hidden;
 }
-#ball {
-  position: absolute;
-  background-color: red;
-  border-radius: 50%;
-  height: 15px;
-  width: 15px;
-  border: 2px solid;
-  border-color: darkred;
-  bottom: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-#bricks {
+
+#hud {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid;
 }
+
+#fps {
+  opacity: .5;
+  font-size: 11px;
+}
+
+#paddle {
+  position: absolute;
+  bottom: 40px;
+  width: 90px;
+  height: 14px;
+  background: black;
+  border-radius: 10px;
+  border: 2px solid;
+}
+
+#ball {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: red;
+  border-radius: 50%;
+  border: 2px solid;
+  border-color: darkred;
+}
+
 .brick {
   position: absolute;
-  box-sizing: border-box;
-  border: 1px solid;
+  width: 56px;
+  height: 18px;
   background: blue;
+  border: 1px solid;
+}
+
+.brick.dead {
+  display: none;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .9);
+  text-align: center;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#panel button {
+  display: block;
+  width: 200px;
+  margin: 8px auto;
+  padding: 10px 0;
+  background: #fff;
+  border: 2px solid;
+  font: inherit;
+  cursor: pointer;
+}
+
+#panel button:hover {
+  background: #000;
+  color: #fff;
+}
+
+#hint {
+  margin-top: 14px;
+  font-size: 11px;
+  opacity: .6;
 }
