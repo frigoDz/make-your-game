@@ -79,6 +79,13 @@ function togglePause(force) {
   ovTitle.textContent = "PAUSED"
   overlay.classList.toggle("hidden", !paused)
 }
+function winGame() {
+  over = true
+  paused = true
+  ovTitle.textContent = "YOU WIN — SCORE " + score
+  overlay.classList.remove("hidden")
+  document.getElementById("btnContinue").style.display = "none"
+}
 function endGame() {
   over = true
   paused = true
@@ -115,8 +122,9 @@ function checkBrickCollisions() {
     }
   }
   if (bricks.every(b => !b.alive)) {
-    createBricks()
-    resetBall()
+    lives = 3
+    updateHud()
+    winGame()
   }
 }
 reset() 
