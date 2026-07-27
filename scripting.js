@@ -1,15 +1,19 @@
+// game dom element
 const container = document.getElementById("stage")
 const paddle = document.getElementById("paddle")
 const ball = document.getElementById("ball")
 const bricksContainer = document.getElementById("bricks")
 const overlay = document.getElementById("overlay")
 const ovTitle = document.getElementById("ovTitle")
+//heads up display element
 const scoreEl = document.getElementById("score")
 const timeEl = document.getElementById("time")
 const livesEl = document.getElementById("lives")
 const fpsEl = document.getElementById("fps")
+// game erea dimension
 const containerWidth = container.clientWidth
 const containerHeight = container.clientHeight
+//brick layout config
 const rows = 5
 const cols = 8
 const brickPadding = 4
@@ -18,6 +22,7 @@ const brickHeight = 27
 const totalPaddingWidth = brickPadding * (cols + 1)
 const brickWidth = (containerWidth - totalPaddingWidth) / cols
 let bricks = []
+//creat the bricks and store info about every single brick
 function createBricks() {
   bricksContainer.innerHTML = ""
   bricks = []
@@ -44,7 +49,7 @@ const paddleTop = paddleBottomGap + paddle.offsetHeight
 const maxRight = containerWidth - paddleWidth
 const speed = 350
 let x, ballX, ballY, directionX, directionY
-let score = 0, lives = 3, elapsed = 0
+let score = 0, lives = 3, elapsed = 120
 let paused = false, over = false, launched = false
 let Left = false
 let Right = false
@@ -59,7 +64,7 @@ function reset() {
   x = (containerWidth - paddleWidth) / 2
   score = 0
   lives = 3
-  elapsed = 0
+  elapsed = 120
   paused = false
   over = false
   createBricks()
@@ -145,7 +150,14 @@ function move(timestamp) {
     fpsTimer = 0
   }
   if (paused || over) return
-  elapsed += dt
+  if (launched) {
+    elapsed -= dt
+  }
+  if (elapsed <= 0) {
+    elapsed = 0
+    endGame()
+    return
+  }
   if (Right && !Left) x += speed * dt
   else if (Left && !Right) x -= speed * dt
   if (x < 0) x = 0
