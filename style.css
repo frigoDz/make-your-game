@@ -1,0 +1,197 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Background */
+  --bg: #0f1115;
+  --panel: #171b22;
+  --border: #2a3140;
+
+  /* Text */
+  --text: #f5f7fa;
+  --text-muted: #8b95a7;
+
+  /* Main color */
+  --accent: #4f8cff;
+  --accent-hover: #6ea3ff;
+
+  /* Game */
+  --ball: #ffffff;
+  --paddle: #4f8cff;
+
+  /* Bricks */
+  --brick-1: #ff5c7c;
+  --brick-2: #ffb84d;
+  --brick-3: #ffe066;
+  --brick-4: #45d483;
+  --brick-5: #43c7ff;
+
+  /* Effects */
+  --shadow: rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+}
+
+body {
+  background-color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    height: 95vh;
+    max-height: 600px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.container .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  color: var(--text);
+}
+.container .header .lives i {
+  color: var(--brick-1);
+}
+.container .header .score i {
+  color: var(--brick-2);
+}
+.container .header .pause {
+  background-color: var(--panel);
+  color: var(--text);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+
+
+.container .game,
+.container.welcome-layer .welcome,
+.container.pause-layer .pause {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  height: calc(100% - 86px);
+  position: relative;
+}
+.container .game .bricks-container {
+  width: 100%;
+  height: 60%;
+  background-color: var(--panel);
+}
+.container .game .paddle {
+  width: 120px;
+  height: 10px;
+  background-color: var(--paddle);
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.container .game .paddle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  background-color: #3b6fce;
+}
+.container .game .paddle::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  background-color: #3b6fce;
+}
+.container .game .ball {
+  width: 15px;
+  height: 15px;
+  background-color: var(--ball);
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+.container .game .bricks-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  padding: 10px;
+}
+
+.container .game .brick {
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.container .game .brick.row-1 { background-color: var(--brick-1); }
+.container .game .brick.row-2 { background-color: var(--brick-2); }
+.container .game .brick.row-3 { background-color: var(--brick-3); }
+.container .game .brick.row-4 { background-color: var(--brick-4); }
+.container .game .brick.row-5 { background-color: var(--brick-5); }
+
+
+
+.container .footer {
+  padding: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: .8em;
+}
+a:hover {
+  /* text-decoration: underline; */
+  color: var(--accent-hover);
+}
+
+
+.hidden
+{
+  display: none;
+}
+
+
+/* welcome layer */
+.container.welcome-layer .header,
+.container.pause-layer .header {
+  justify-content: center;
+}
+.container.welcome-layer .welcome,
+.container.pause-layer .pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  gap: 10px;
+}
+.container.welcome-layer button,
+.container.pause-layer button {
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 32px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 6px;
+}
